@@ -22,8 +22,8 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Nodes per variant on the first pass: enough for the search to leave its first solution and improve on it.
 const STAGE1 = 3000000;
-// Nodes for the deeper second pass on the two shortest first-pass answers.
-const STAGE2 = 7000000;
+// Nodes for the deeper second pass on the shortest first-pass answer (the only one worth deepening).
+const STAGE2 = 17000000;
 // A two-phase answer can never be shorter than 16 here (par is 14 to 16), so stop deepening below that.
 const FLOOR = 17;
 
@@ -52,7 +52,7 @@ for (const id of readdirSync(I).sort()) {
 
   found.sort((a, b) => a.len - b.len);
   if (best !== null) {
-    for (let k = 0; k < 2 && k < found.length && best.length >= FLOOR; k++) {
+    for (let k = 0; k < 1 && k < found.length && best.length >= FLOOR; k++) {
       const answer = attempt(cube, found[k].variant, best.length - 1, STAGE2);
       if (answer !== null && answer.length < best.length) best = answer;
     }

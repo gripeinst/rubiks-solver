@@ -25,9 +25,9 @@ phase 1 into the subgroup `<U, D, R2, F2, L2, B2>`, then phase 2 inside the move
 
 | | first solution only (baseline) | searched, six views (this entry) |
 |---|---|---|
-| practice score | 585,405 | 706,600 |
+| practice score | 585,405 | 711,462 |
 | moves per cube | 20–22 | 16–20 |
-| wall for the set | 2.5 s | ~19 s |
+| wall for the set | 2.5 s | ~20 s |
 
 Budgets are node counts, never clock readings, so the two executions the grader runs answer byte for byte alike.
 
